@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cursed Cascades</title>
+  <link rel="stylesheet" href="cursed.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Spectral+SC:wght@700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+</head>
+<body>
+  <!-- Opening Screen -->
+  <div id="opening-screen">
+    <div class="opening-overlay">
+      <h1 class="flicker-text">Cursed Cascades</h1>
+      <p class="subtitle">Enter the haunted realm of code</p>
+      <button class="enter-btn" onclick="enterSite()">Enter</button>
+    </div>
+  </div>
+
+  <!-- Logo -->
+  <header>
+    <div class="logo-container" id="logo-container">
+      <img src="logo.png" alt="Cursed Cascades Logo" class="site-logo" />
+    </div>
+  </header>
+
+  <!-- Mansion Map (Home Screen) -->
+  <main>
+    <div class="home" id="mansion-map">
+      <div class="mansion-btn-container" id="btn1-container">
+        <button class="mansion-btn banshee" onclick="openLevels(1)">The Banshee Bungalow</button>
+      </div>
+      <div class="mansion-btn-container" id="btn2-container">
+        <button class="mansion-btn phantom" onclick="openLevels(2)">The Phantom Manor</button>
+      </div>
+      <div class="mansion-btn-container" id="btn3-container">
+        <button class="mansion-btn crypt" onclick="openLevels(3)">Crypt of Cascades</button>
+      </div>
+    </div>
+
+    <!-- Level Screen -->
+    <div id="level-screen" class="hidden">
+      <button onclick="goBack()" class="back-btn">👈 Back to Mansions</button>
+      <h2 id="mansion-title"></h2>
+      <div class="level-scroll-viewport">
+        <div class="level-map-container">
+          <svg class="level-path" width="400" height="1200" viewBox="0 0 400 1200">
+            <path id="levelPath"
+              d="M50,1150 Q150,1050 75,950 Q0,850 150,750 Q300,650 250,550 Q200,450 350,350 Q300,250 200,150 Q100,50 350,50"
+              stroke="#fff7b2" stroke-width="10" fill="none" />
+          </svg>
+          <div id="level-nodes"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question Screen -->
+    <div id="question-screen" class="hidden">
+      <button onclick="closeQuestion()" class="back-btn">👈 Back to Levels</button>
+      <h2 id="question-title"></h2>
+      <div class="leetcode-layout">
+        <div class="problem-card">
+          <div id="question-text"></div>
+          <div id="custom-tests">
+            <label for="test-input">🧪 Custom Input (optional):</label>
+            <textarea id="test-input" placeholder="e.g. nums = [2,7,11,15], target = 9"></textarea>
+          </div>
+        </div>
+        <div class="editor-card">
+          <label class="editor-label">💀 Your Solution:</label>
+          <div id="monaco-editor"></div>
+          <div class="editor-actions">
+            <button onclick="runCode()" class="run-btn">Run</button>
+            <button onclick="submitCode()" class="submit-btn">Submit</button>
+            </div>
+            <div id="output-area" class="output-panel"></div>
+            </div>
+            </div>
+            </div>
+            <!-- Chatbot -->
+            <div id="chatbot-container" class="collapsed">
+              <div id="chat-header">🧙‍♂️ Need Help?</div>
+              <div id="chat-body">
+                <div id="chat-messages"></div>
+                <input type="text" id="chat-input" placeholder="Type your question..." />
+              </div>
+            </div>
+            
+            <button id="chatbot-toggle">💬</button>
+
+  </main>
+  <img id="magic-wand" src="wand.png" alt="Wand">
+  <script src="cursed.js"></script>
+</body>
+</html>
